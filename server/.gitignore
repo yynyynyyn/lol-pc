@@ -1,0 +1,6 @@
+.client/
+.cache/
+.env
+.env.local
+out/
+node_modules/

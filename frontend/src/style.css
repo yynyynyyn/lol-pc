@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "PingFangCustom";
+  src: url("/fonts/pingfang.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "PingFangCustom", -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-num: "Barlow Condensed", "JetBrains Mono", "PingFangCustom", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root,
+html[data-theme="dark"] {
+  --bg: #0b0e15;
+  --surface: #121723;
+  --surface-2: #181f2f;
+  --surface-3: #20293d;
+  --surface-subtle: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.048);
+
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --text: #f3f6fc;
+  --text-2: #a5b2c9;
+  --text-3: #6e7b94;
+
+  --accent: #3b8eff;
+  --accent-soft: rgba(59, 142, 255, 0.15);
+  --win: #3b8eff;
+  --win-bright: #73b2ff;
+  --win-bar: #2f7ce6;
+  --win-tint: rgba(59, 142, 255, 0.095);
+  --win-strip: rgba(59, 142, 255, 0.15);
+
+  --loss: #ee5262;
+  --loss-bright: #ff7a88;
+  --loss-bar: #d44957;
+  --loss-tint: rgba(238, 82, 98, 0.088);
+  --loss-strip: rgba(238, 82, 98, 0.15);
+
+  --good: #2dd49f;
+  --gold: #eab95c;
+  --gold-soft: rgba(234, 185, 92, 0.16);
+  --remake: #8592a8;
+
+  --detail-bg: #0d111a;
+  --table-head-bg: rgba(0, 0, 0, 0.2);
+  --topbar-bg: rgba(11, 14, 21, 0.82);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 8px 24px -14px rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 16px 38px -10px rgba(0, 0, 0, 0.72);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --surface-3: #e4e8f0;
+  --surface-subtle: rgba(15, 23, 42, 0.025);
+  --surface-hover: rgba(15, 23, 42, 0.04);
+
+  --border: #e5e8ef;
+  --border-strong: #cfd6e3;
+
+  --text: #151923;
+  --text-2: #4c566b;
+  --text-3: #838fa6;
+
+  --accent: #256fe8;
+  --accent-soft: rgba(37, 111, 232, 0.1);
+  --win: #256fe8;
+  --win-bright: #1c5ed0;
+  --win-bar: #2d7be5;
+  --win-tint: rgba(45, 123, 229, 0.075);
+  --win-strip: rgba(45, 123, 229, 0.13);
+
+  --loss: #dc3f50;
+  --loss-bright: #c93343;
+  --loss-bar: #cf564a;
+  --loss-tint: rgba(220, 63, 80, 0.068);
+  --loss-strip: rgba(220, 63, 80, 0.12);
+
+  --good: #16a374;
+  --gold: #b8821c;
+  --gold-soft: rgba(234, 185, 92, 0.2);
+  --remake: #7d879c;
+
+  --detail-bg: #f8f9fb;
+  --table-head-bg: #f2f4f8;
+  --topbar-bg: rgba(255, 255, 255, 0.88);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -8px rgba(15, 23, 42, 0.07);
+  --shadow-pop: 0 12px 28px -8px rgba(15, 23, 42, 0.18);
+  color-scheme: light;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(880px 360px at 18% -6%, rgba(59, 142, 255, 0.1), transparent 65%),
+    radial-gradient(640px 320px at 85% -6%, rgba(234, 185, 92, 0.055), transparent 60%);
+}
+
+html[data-theme="light"] .ambient-bg {
+  background: radial-gradient(900px 320px at 50% -10%, rgba(45, 123, 229, 0.055), transparent 65%);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar { width: 8px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skel {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+/* Ban diagonal strike */
+.ban-strike::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 43%, rgba(238, 82, 98, 0.88) 48%, rgba(238, 82, 98, 0.88) 52%, transparent 57%);
+}

@@ -1,0 +1,10 @@
+{
+  "name": "lol-cn-match-backend",
+  "private": true,
+  "scripts": {
+    "start": "node api-server.mjs",
+    "cli": "node cli.mjs",
+    "test": "node test-backend.mjs",
+    "verify": "node verify.mjs"
+  }
+}

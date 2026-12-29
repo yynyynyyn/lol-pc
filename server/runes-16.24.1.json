@@ -1,0 +1,458 @@
+{
+  "5001": {
+    "id": 5001,
+    "name": "生命成长",
+    "tree": "属性碎片",
+    "isKeystone": false
+  },
+  "5002": {
+    "id": 5002,
+    "name": "护甲",
+    "tree": "属性碎片",
+    "isKeystone": false
+  },
+  "5003": {
+    "id": 5003,
+    "name": "魔抗",
+    "tree": "属性碎片",
+    "isKeystone": false
+  },
+  "5005": {
+    "id": 5005,
+    "name": "攻击速度",
+    "tree": "属性碎片",
+    "isKeystone": false
+  },
+  "5007": {
+    "id": 5007,
+    "name": "技能急速",
+    "tree": "属性碎片",
+    "isKeystone": false
+  },
+  "5008": {
+    "id": 5008,
+    "name": "适应之力",
+    "tree": "属性碎片",
+    "isKeystone": false
+  },
+  "5010": {
+    "id": 5010,
+    "name": "移动速度",
+    "tree": "属性碎片",
+    "isKeystone": false
+  },
+  "5011": {
+    "id": 5011,
+    "name": "固定生命值",
+    "tree": "属性碎片",
+    "isKeystone": false
+  },
+  "5013": {
+    "id": 5013,
+    "name": "韧性与减速抗性",
+    "tree": "属性碎片",
+    "isKeystone": false
+  },
+  "8000": {
+    "id": 8000,
+    "name": "精密",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "8005": {
+    "id": 8005,
+    "name": "强攻",
+    "tree": "精密",
+    "isKeystone": true
+  },
+  "8008": {
+    "id": 8008,
+    "name": "致命节奏",
+    "tree": "精密",
+    "isKeystone": true
+  },
+  "8009": {
+    "id": 8009,
+    "name": "气定神闲",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "8010": {
+    "id": 8010,
+    "name": "征服者",
+    "tree": "精密",
+    "isKeystone": true
+  },
+  "8014": {
+    "id": 8014,
+    "name": "恩赐解脱",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "8017": {
+    "id": 8017,
+    "name": "砍倒",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "8021": {
+    "id": 8021,
+    "name": "迅捷步法",
+    "tree": "精密",
+    "isKeystone": true
+  },
+  "8100": {
+    "id": 8100,
+    "name": "主宰",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8105": {
+    "id": 8105,
+    "name": "无情猎手",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8106": {
+    "id": 8106,
+    "name": "终极猎人",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8112": {
+    "id": 8112,
+    "name": "电刑",
+    "tree": "主宰",
+    "isKeystone": true
+  },
+  "8126": {
+    "id": 8126,
+    "name": "恶意中伤",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8128": {
+    "id": 8128,
+    "name": "黑暗收割",
+    "tree": "主宰",
+    "isKeystone": true
+  },
+  "8135": {
+    "id": 8135,
+    "name": "寻宝猎人",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8137": {
+    "id": 8137,
+    "name": "第六感",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8139": {
+    "id": 8139,
+    "name": "血之滋味",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8140": {
+    "id": 8140,
+    "name": "可怖纪念品",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8141": {
+    "id": 8141,
+    "name": "深入守卫",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8143": {
+    "id": 8143,
+    "name": "猛然冲击",
+    "tree": "主宰",
+    "isKeystone": false
+  },
+  "8200": {
+    "id": 8200,
+    "name": "巫术",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8210": {
+    "id": 8210,
+    "name": "超然",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8214": {
+    "id": 8214,
+    "name": "召唤：艾黎",
+    "tree": "巫术",
+    "isKeystone": true
+  },
+  "8224": {
+    "id": 8224,
+    "name": "公理秘术",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8226": {
+    "id": 8226,
+    "name": "法力流系带",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8229": {
+    "id": 8229,
+    "name": "奥术彗星",
+    "tree": "巫术",
+    "isKeystone": true
+  },
+  "8230": {
+    "id": 8230,
+    "name": "风暴掠袭者的狂涌",
+    "tree": "巫术",
+    "isKeystone": true
+  },
+  "8232": {
+    "id": 8232,
+    "name": "水上行走",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8233": {
+    "id": 8233,
+    "name": "绝对专注",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8234": {
+    "id": 8234,
+    "name": "迅捷",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8236": {
+    "id": 8236,
+    "name": "风暴聚集",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8237": {
+    "id": 8237,
+    "name": "焦灼",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8242": {
+    "id": 8242,
+    "name": "坚定",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8275": {
+    "id": 8275,
+    "name": "灵光披风",
+    "tree": "巫术",
+    "isKeystone": false
+  },
+  "8299": {
+    "id": 8299,
+    "name": "坚毅不倒",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "8300": {
+    "id": 8300,
+    "name": "启迪",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8304": {
+    "id": 8304,
+    "name": "神奇之鞋",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8306": {
+    "id": 8306,
+    "name": "海克斯科技闪现罗网",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8313": {
+    "id": 8313,
+    "name": "三重补药",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8316": {
+    "id": 8316,
+    "name": "多面手",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8321": {
+    "id": 8321,
+    "name": "返现",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8345": {
+    "id": 8345,
+    "name": "饼干配送",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8347": {
+    "id": 8347,
+    "name": "星界洞悉",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8351": {
+    "id": 8351,
+    "name": "冰川增幅",
+    "tree": "启迪",
+    "isKeystone": true
+  },
+  "8352": {
+    "id": 8352,
+    "name": "时间扭曲补药",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8360": {
+    "id": 8360,
+    "name": "启封的秘籍",
+    "tree": "启迪",
+    "isKeystone": true
+  },
+  "8369": {
+    "id": 8369,
+    "name": "先攻",
+    "tree": "启迪",
+    "isKeystone": true
+  },
+  "8400": {
+    "id": 8400,
+    "name": "坚决",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8401": {
+    "id": 8401,
+    "name": "护盾猛击",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8410": {
+    "id": 8410,
+    "name": "行近速率",
+    "tree": "启迪",
+    "isKeystone": false
+  },
+  "8429": {
+    "id": 8429,
+    "name": "调节",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8437": {
+    "id": 8437,
+    "name": "不灭之握",
+    "tree": "坚决",
+    "isKeystone": true
+  },
+  "8439": {
+    "id": 8439,
+    "name": "余震",
+    "tree": "坚决",
+    "isKeystone": true
+  },
+  "8444": {
+    "id": 8444,
+    "name": "复苏之风",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8446": {
+    "id": 8446,
+    "name": "爆破",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8451": {
+    "id": 8451,
+    "name": "过度生长",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8453": {
+    "id": 8453,
+    "name": "复苏",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8463": {
+    "id": 8463,
+    "name": "生命源泉",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8465": {
+    "id": 8465,
+    "name": "守护者",
+    "tree": "坚决",
+    "isKeystone": true
+  },
+  "8473": {
+    "id": 8473,
+    "name": "骸骨镀层",
+    "tree": "坚决",
+    "isKeystone": false
+  },
+  "8992": {
+    "id": 8992,
+    "name": "冥火之触",
+    "tree": "巫术",
+    "isKeystone": true
+  },
+  "9101": {
+    "id": 9101,
+    "name": "吸收生命力",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "9103": {
+    "id": 9103,
+    "name": "传说：血统",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "9104": {
+    "id": 9104,
+    "name": "传说：欢欣",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "9105": {
+    "id": 9105,
+    "name": "传说：急速",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "9111": {
+    "id": 9111,
+    "name": "凯旋",
+    "tree": "精密",
+    "isKeystone": false
+  },
+  "9923": {
+    "id": 9923,
+    "name": "丛刃",
+    "tree": "主宰",
+    "isKeystone": true
+  }
+}

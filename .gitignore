@@ -1,0 +1,35 @@
+# Secrets & local environment variables (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.test-deps/
+
+# Runtime caches, local downloaded modules & raw player snapshots
+server/.cache/
+server/.client/
+server/out/
+*.sqlite
+*.sqlite-journal
+*.db
+
+# Frontend / desktop build outputs (rebuild with: cd frontend && npm run build)
+web/
+dist/
+release/
+
+# Archives & legacy early experiments
+*.zip
+战绩查询.html
+build.cjs
+wegame-lite/
+
+# Logs & OS/Editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,172 @@
+{
+  "1": {
+    "id": 1,
+    "name": "净化",
+    "key": "SummonerBoost"
+  },
+  "3": {
+    "id": 3,
+    "name": "虚弱",
+    "key": "SummonerExhaust"
+  },
+  "4": {
+    "id": 4,
+    "name": "闪现",
+    "key": "SummonerFlash"
+  },
+  "6": {
+    "id": 6,
+    "name": "幽灵疾步",
+    "key": "SummonerHaste"
+  },
+  "7": {
+    "id": 7,
+    "name": "治疗术",
+    "key": "SummonerHeal"
+  },
+  "11": {
+    "id": 11,
+    "name": "惩戒",
+    "key": "SummonerSmite"
+  },
+  "12": {
+    "id": 12,
+    "name": "传送",
+    "key": "SummonerTeleport"
+  },
+  "13": {
+    "id": 13,
+    "name": "清晰术",
+    "key": "SummonerMana"
+  },
+  "14": {
+    "id": 14,
+    "name": "引燃",
+    "key": "SummonerDot"
+  },
+  "21": {
+    "id": 21,
+    "name": "屏障",
+    "key": "SummonerBarrier"
+  },
+  "30": {
+    "id": 30,
+    "name": "护驾！",
+    "key": "SummonerPoroRecall"
+  },
+  "31": {
+    "id": 31,
+    "name": "魄罗投掷",
+    "key": "SummonerPoroThrow"
+  },
+  "32": {
+    "id": 32,
+    "name": "标记",
+    "key": "SummonerSnowball"
+  },
+  "39": {
+    "id": 39,
+    "name": "标记",
+    "key": "SummonerSnowURFSnowball_Mark"
+  },
+  "54": {
+    "id": 54,
+    "name": "占位",
+    "key": "Summoner_UltBookPlaceholder"
+  },
+  "55": {
+    "id": 55,
+    "name": "占位和攻击惩戒",
+    "key": "Summoner_UltBookSmitePlaceholder"
+  },
+  "71": {
+    "id": 71,
+    "name": "净化",
+    "key": "SummonerBoost_Jade"
+  },
+  "73": {
+    "id": 73,
+    "name": "虚弱",
+    "key": "SummonerExhaust_Jade"
+  },
+  "74": {
+    "id": 74,
+    "name": "闪现",
+    "key": "SummonerFlash_Jade"
+  },
+  "75": {
+    "id": 75,
+    "name": "洞察",
+    "key": "SummonerClairvoyance_Jade"
+  },
+  "76": {
+    "id": 76,
+    "name": "幽灵疾步",
+    "key": "SummonerHaste_Jade"
+  },
+  "77": {
+    "id": 77,
+    "name": "治疗术",
+    "key": "SummonerHeal_Jade"
+  },
+  "705": {
+    "id": 705,
+    "name": "强化要塞",
+    "key": "SummonerFortify_Jade"
+  },
+  "709": {
+    "id": 709,
+    "name": "战争图腾",
+    "key": "SummonerRally_Jade"
+  },
+  "711": {
+    "id": 711,
+    "name": "惩戒",
+    "key": "SummonerSmite_Jade"
+  },
+  "712": {
+    "id": 712,
+    "name": "传送",
+    "key": "SummonerTeleport_Jade"
+  },
+  "713": {
+    "id": 713,
+    "name": "清晰术",
+    "key": "SummonerMana_Jade"
+  },
+  "714": {
+    "id": 714,
+    "name": "引燃",
+    "key": "SummonerDot_Jade"
+  },
+  "716": {
+    "id": 716,
+    "name": "战意激增",
+    "key": "SummonerBattleCry_Jade"
+  },
+  "720": {
+    "id": 720,
+    "name": "晋升",
+    "key": "SummonerSpell_Promote_Jade"
+  },
+  "721": {
+    "id": 721,
+    "name": "屏障",
+    "key": "SummonerBarrier_Jade"
+  },
+  "777": {
+    "id": 777,
+    "name": "重生",
+    "key": "SummonerRevive_Jade"
+  },
+  "2201": {
+    "id": 2201,
+    "name": "闪人",
+    "key": "SummonerCherryHold"
+  },
+  "2202": {
+    "id": 2202,
+    "name": "闪现",
+    "key": "SummonerCherryFlash"
+  }
+}
