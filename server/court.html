@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>峡谷审判庭 · RiftRadar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1018;color:#e9edf4;font:14px/1.6 'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+header,.line,nav,.row{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}header{height:68px;background:#101721;border-bottom:1px solid #27303e;padding:0 3vw}header strong{font-size:18px;letter-spacing:1px}header span,small,.dim{color:#97a7bc;font-size:12px}header svg{color:#efc684}
+main{max-width:1480px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:24px 3vw}
+aside{position:sticky;top:20px;align-self:start}#list{overflow:auto;max-height:calc(100vh - 200px);scrollbar-width:thin;scrollbar-color:#344053 transparent}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#171f2b;border:1px solid #2b3748;border-radius:8px;padding:7px 12px}button:hover,select:hover{border-color:#77869a}button.on{color:#f6d49e;border-color:#997443;background:#30291f}
+h1,h2,p{margin:0}h2{font-size:16px;letter-spacing:.4px}h1{font-size:clamp(21px,2.1vw,32px);line-height:1.4;margin:14px 0 6px}nav{gap:6px;margin:14px 0}nav button{flex:1;padding:5px 0;font-size:13px}
+.match{display:block;text-align:left;width:100%;padding:12px 14px;margin-bottom:7px;background:#111925;border-color:transparent;border-left:3px solid var(--c);border-radius:4px 9px 9px 4px}
+.match b{font-size:15px}.match .line+div{margin-top:6px}.match.on{border-left-color:var(--c)}.match small{font-size:11px}
+section{background:#121b28;border:1px solid #253143;border-radius:14px;padding:20px;margin-bottom:14px;min-width:0}
+#hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#202936,#151c27 65%,#342c24);border-color:#564937;padding:24px}
+#hero>svg{position:absolute;right:3%;top:-12%;height:125%;opacity:.15;color:#efc684;pointer-events:none}#hero>div{position:relative}
+.gold{color:#efc684}.win{color:#50d6bc}.loss{color:#fc8a92}.mono,time{font-family:Consolas,monospace}.tag{display:inline-block;padding:2px 9px;font-size:12px;background:#443824;border:1px solid #775f3c;color:#f7cf8c;border-radius:5px}
+#chart{height:188px;width:100%;display:block;cursor:crosshair}#facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{text-align:left;padding:14px;display:block;background:#182230}.fact b{display:block;margin:5px 0;font-size:16px}.fact p{font-size:13px;color:#bdc9da}
+#events{margin-top:12px;max-height:158px;overflow:auto;scrollbar-width:thin}.event{display:flex;gap:18px;align-items:center;padding:5px 8px;font-size:13px;border-bottom:1px solid #263141}
+#ideas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#ideas button{font-size:13px}#answer{background:#0e1520;padding:14px 16px;border-left:3px solid #d8b072;color:#d3deed}
+details{margin-top:13px;color:#a7b7cb;font-size:13px}summary{cursor:pointer;color:#efcd91}details p{margin-top:6px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:13px}td,th{padding:9px 8px;border-bottom:1px solid #263141}th{color:#93a5be;font-weight:400}td:first-child,th:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover,.selected{background:#233044}.self{color:#f4ce93}#profile{margin-top:12px;color:#bdcadb}footer{color:#8798b1;font-size:12px;padding-bottom:28px}
+@media(max-width:900px){main{display:block;padding:14px}aside{position:static}#list{display:flex;gap:6px;max-height:none;margin-bottom:10px}.match{min-width:190px}header span{display:none}#facts{grid-template-columns:1fr}section,#hero{padding:14px}.line{flex-wrap:wrap}header{height:56px}}
+</style>
+<header><div class="row"><svg viewBox="0 0 180 150" width="41" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g id="scale"><path d="M90 14v112M54 133h72M68 124h44M22 42l68-13 68 13M34 40 8 88h52L34 40m112 0-26 48h52l-26-48M8 88q26 39 52 0m60 0q26 39 52 0"/><circle cx="90" cy="29" r="8" fill="currentColor"/></g></svg><strong>峡谷审判庭</strong><span>RIFT RADAR　 /　 V1.0</span></div><div class="gold">●　离线复盘</div></header>
+<main><aside><div class="line"><h2>对局档案</h2><small id="count"></small></div><nav id="filters"></nav><div id="list"></div></aside>
+<article>
+<section id="hero"><svg viewBox="0 0 180 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><use href="#scale"/></svg><div><div id="meta"></div><h1 id="title"></h1><p id="sub"></p></div></section>
+<section><div class="line"><h2>经济走势　<small>己方 − 对方</small></h2><span id="hover" class="gold mono"></span></div>
+<canvas id="chart" aria-label="己方相对经济差"></canvas>
+<div id="facts"></div><details id="drawer"><summary id="range">查看事件</summary><div id="events"></div></details></section>
+<section><h2>你当时的感觉是什么？</h2><div id="ideas"></div><div id="answer"></div><details><summary>有什么证据不支持这个判断？</summary><p id="counter"></p></details></section>
+<section><div class="line"><h2>十人表现</h2><small>点击英雄查看贡献与复查点</small></div>
+<div style="overflow:auto"><table><thead><tr><th>英雄</th><th>位置</th><th>击 / 死 / 助</th><th>参团</th><th>14分差</th><th>伤害</th><th>经济</th><th>视野</th><th>推塔伤害</th></tr></thead><tbody id="board"></tbody></table></div><div id="profile"></div></section>
+<footer>本地规则分析 · 经济按实际时间帧统计。14 分差仅比较位置唯一的两名玩家。连续阵亡不代表主动送人头，缺失数据用 — 表示。无法仅凭战绩推断指挥、施法或账号归属。</footer>
+</article></main>
+<script>
+const cases=/*CASES*/[];
+const $=x=>document.getElementById(x),num=x=>Number.isFinite(x)?x.toLocaleString('en-US'):'—',signed=x=>x>0?'+'+num(x):num(x),pct=x=>x==null?'—':x+'%';
+const time=ms=>[Math.floor(ms/60000),Math.floor(ms/1000)%60].map(n=>String(n).padStart(2,'0')).join(':');
+const who=(c,id=c.me)=>c.players.find(p=>p.pid===id);
+const tag=c=>c.win?'胜利':'落败',color=c=>c.win?'win':'loss';
+let cur=cases.filter(c=>c.type==='优势被翻盘').sort((a,b)=>b.repeatCount-a.repeatCount)[0]||cases[0],filter=0,idx=0;
+function button(root,text,action,on=false){
+ const b=document.createElement('button');b.textContent=text;b.onclick=action;b.classList.toggle('on',on);root.append(b);return b;
+}
+function sidebar(){
+ $('filters').replaceChildren();$('list').replaceChildren();
+ ['全部','胜局','败局'].forEach((t,i)=>button($('filters'),t,()=>{filter=i;const first=cases.find(ok);if(first&&!ok(cur))select(first);else sidebar()},i===filter));
+ function ok(c){return !filter||(!c.remake&&filter===(c.win?1:2))}
+ $('count').textContent=cases.filter(ok).length+' 场';
+ cases.filter(ok).forEach(c=>{
+ const b=button($('list'),'',()=>select(c),c===cur),p=who(c);b.classList.add('match');b.style.setProperty('--c',c.win?'#50d6bc':'#fc8a92');
+ b.innerHTML='<div class="line"><b>'+p.name+'</b><span class="'+color(c)+'">'+tag(c)+'</span></div><div class="line"><small>'+c.type+'</small><small>'+time(c.seconds*1000)+'</small></div>';
+ });
+}
+function chart(index){
+ const canvas=$('chart'),w=canvas.clientWidth,h=188,d=devicePixelRatio||1,ctx=canvas.getContext('2d'),rows=cur.curve;
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);
+ if(!cur.facts.length){canvas.style.display='none';$('hover').textContent='';return}
+ const max=Math.max(1000,...rows.map(p=>Math.abs(p.delta))),X=t=>53+(w-64)*t/rows.at(-1).ms,Y=v=>85-68*v/max;
+ ctx.font='11px Consolas';ctx.fillStyle='#98abc5';ctx.strokeStyle='#2b384b';
+ for(const v of [max,0,-max]){ctx.fillText(signed(v),0,Y(v)+4);ctx.beginPath();ctx.moveTo(53,Y(v));ctx.lineTo(w,Y(v));ctx.stroke()}
+ for(let t=0;t<rows.at(-1).ms;t+=w<500?600000:300000)ctx.fillText(time(t),X(t)-14,181);
+ const f=cur.facts[idx];ctx.fillStyle='#d9ac5217';ctx.fillRect(X(f.from),8,X(f.to)-X(f.from),151);
+ for(const side of [1,-1]){
+ ctx.save();ctx.beginPath();ctx.rect(51,85,w,-side*84);ctx.clip();
+ ctx.beginPath();rows.forEach((r,i)=>i?ctx.lineTo(X(r.ms),Y(r.delta)):ctx.moveTo(X(r.ms),Y(r.delta)));
+ ctx.lineWidth=2.5;ctx.strokeStyle=side===1?'#4edabf':'#fb828e';ctx.stroke();ctx.lineTo(w-11,85);ctx.lineTo(53,85);ctx.globalAlpha=.15;ctx.fillStyle=ctx.strokeStyle;ctx.fill();ctx.restore()}
+ const p=rows[index]||rows.findLast(r=>r.ms<=f.to);
+ ctx.strokeStyle='#efc684';ctx.beginPath();ctx.moveTo(X(p.ms),7);ctx.lineTo(X(p.ms),161);ctx.stroke();ctx.beginPath();ctx.arc(X(p.ms),Y(p.delta),4,0,7);ctx.fillStyle='#efc684';ctx.fill();
+ $('hover').textContent=time(p.ms)+'　'+signed(p.delta)+' 金';
+}
+$('chart').onpointermove=e=>{if(!cur.facts.length)return;const t=(e.offsetX-53)/($('chart').clientWidth-64)*cur.curve.at(-1).ms;chart(cur.curve.reduce((i,r,j)=>Math.abs(r.ms-t)<Math.abs(cur.curve[i].ms-t)?j:i,0))};
+$('chart').onpointerleave=()=>chart();window.onresize=()=>chart();
+function evidence(i,open){
+ idx=i;const f=cur.facts[i];$('drawer').hidden=!f;$('drawer').open=!!open;$('chart').style.display='block';chart();
+ if(!f)return;
+ [...$('facts').children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ const events=cur.verified?cur.kills.filter(e=>(i?e.ms>=f.from:e.ms>f.from)&&e.ms<=f.to):[];
+ $('range').textContent=time(f.from)+' — '+time(f.to)+'　查看 '+events.length+' 条击杀事件';
+ $('events').innerHTML=events.map(e=>'<div class="event"><time>'+time(e.ms)+'</time><span class="'+(who(cur,e.victim).ally?'loss':'win')+'">'+(who(cur,e.actor)?.name||'无玩家归属')+' → '+who(cur,e.victim).name+'</span><small>'+(who(cur,e.victim).ally?'己方阵亡':'敌方阵亡')+'</small></div>').join('')||'这段时间没有可用击杀记录。';
+}
+function profile(p){
+ const team=cur.players.filter(q=>q.ally===p.ally);
+ const rank=k=>team.every(q=>q[k]!=null)?1+team.filter(q=>q[k]>p[k]).length:'—';
+ $('profile').textContent=p.name+'　伤害占比 '+pct(p.damageShare)+'（队内第 '+rank('damage')+'），经济占比 '+pct(p.goldShare)+'，视野队内第 '+rank('vision')+'。'+(p.diff!=null?'14 分钟相对'+p.opponent+' '+signed(p.diff)+' 金。':'缺少可靠的 14 分钟对位数据。')+'全局阵亡 '+p.d+' 次。';
+ const lost=cur.kills.filter(e=>e.victim===p.pid);
+ if(cur.verified&&lost.length){
+   const grouped=new Map();
+   for(const e of lost)if(e.actor)grouped.set(e.actor,(grouped.get(e.actor)||0)+1);
+   const most=[...grouped].sort((a,b)=>b[1]-a[1])[0];
+   if(most&&most[1]>=2)$('profile').textContent+='其中 '+most[1]+' 次被'+who(cur,most[0]).name+'击杀。';
+   const block=document.createElement('div');block.className='dim';
+   block.textContent='阵亡时间　'+lost.map(e=>time(e.ms)).join('　');$('profile').append(block);
+ }
+ [...$('board').children].forEach(r=>r.classList.toggle('selected',+r.dataset.pid===p.pid));
+}
+function select(c){
+ cur=c;sidebar();const me=who(c);
+ $('meta').innerHTML='<span class="tag">'+c.type+'</span>　'+me.name+' · '+(c.queue===440?'灵活组排':c.queue===420?'单双排':'其他模式')+'　'+time(c.seconds*1000)+'　<span class="dim">'+new Date(c.started).toLocaleString('zh-CN')+'</span>';
+ $('title').textContent=c.title;$('sub').textContent=c.summary;
+ $('facts').replaceChildren();c.facts.forEach((f,i)=>{const b=button($('facts'),'',()=>evidence(i,true));b.className='fact';b.innerHTML='<small>0'+(i+1)+'　'+f.label+'　↗</small><b>'+f.title+'</b><p>'+f.text+'</p>'});evidence(0,false);
+ $('ideas').replaceChildren();$('counter').textContent=c.counter||c.summary;
+ const top=[...c.players.filter(p=>!p.ally)].sort((a,b)=>b.k-a.k)[0];
+ const ally=c.players.filter(p=>p.ally&&p.pid!==c.me).sort((a,b)=>b.d-a.d)[0];
+ const views=[['我打得怎么样',c.personal+' '+c.question],['对面谁最强',top.name+' 在对方拿到最多击杀（'+top.k+'），伤害占比 '+pct(top.damageShare)+'。'+(c.facts[1]?.text||'')],['队友失误多吗',ally.name+' 在其余队友中阵亡最多（'+ally.d+' 次），同时贡献 '+ally.a+' 次助攻，参团率 '+pct(ally.participation)+'。先看阵亡时队伍换到了什么。'],['优势守住了吗',c.summary+' '+c.counter]];
+ function answer(i){$('answer').textContent=c.facts.length?views[i][1]:c.summary;[...$('ideas').children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+ views.forEach(([t],i)=>button($('ideas'),t,()=>answer(i)));answer(0);
+ $('board').replaceChildren();for(const p of [...c.players].sort((a,b)=>b.ally-a.ally)){
+ const tr=document.createElement('tr');tr.dataset.pid=p.pid;tr.tabIndex=0;tr.onclick=()=>profile(p);tr.onkeydown=e=>{if(e.key==='Enter')profile(p)};
+ if(p.pid===c.me)tr.className='self';
+ for(const v of [(p.ally?'己 · ':'敌 · ')+p.name+(p.pid===c.me?'（我）':''),p.role,[p.k,p.d,p.a].join(' / '),pct(p.participation),signed(p.diff),num(p.damage),num(p.gold),num(p.vision),num(p.turret)])tr.insertCell().textContent=v;
+ $('board').append(tr)}profile(me);
+}
+select(cur);$('list').querySelector('.on')?.scrollIntoView({block:'nearest'});
+</script></html>

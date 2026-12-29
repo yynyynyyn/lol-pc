@@ -1,0 +1,20 @@
+import Database from 'better-sqlite3';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {judge} from './court.mjs';
+const db=new Database(fileURLToPath(new URL('./data/radar.sqlite',import.meta.url)),{readonly:true});
+const query=(table,id)=>db.prepare('SELECT * FROM '+table+' WHERE mid=?').all(id);
+const active=db.prepare('SELECT owner FROM matches ORDER BY started DESC LIMIT 1').get();
+if(!active)throw Error('NO_HISTORY');
+const rows=db.prepare('SELECT * FROM matches WHERE owner=? ORDER BY started DESC').all(active.owner);
+const live=db.prepare("SELECT 1 FROM sqlite_master WHERE name='live_sessions'").get();
+const cases=rows.map(m=>{
+  const roster=query('players',m.mid);
+  const context=live&&query('live_sessions',m.mid)[0]?.context;
+  if(context)for(const p of roster)p.role=JSON.parse(context).roster.find(q=>q.team===p.team&&q.champion===p.champion)?.role??p.role;
+  return judge(m,roster,query('samples',m.mid),query('events',m.mid));
+});
+const template=readFileSync(new URL('./court.html',import.meta.url),'utf8');
+writeFileSync(new URL('./data/court.html',import.meta.url),template.replace('/*CASES*/[]',()=>JSON.stringify(cases).replaceAll('<','\\u003c')));
+console.log(cases.map(c=>[c.seconds,c.type,c.facts.length]));
+db.close();

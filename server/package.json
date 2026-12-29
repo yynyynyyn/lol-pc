@@ -5,6 +5,23 @@
     "start": "node api-server.mjs",
     "cli": "node cli.mjs",
     "test": "node test-backend.mjs",
-    "verify": "node verify.mjs"
+    "verify": "node verify.mjs",
+    "lcu": "node lcu.mjs",
+    "test:lcu": "node --test lcu.test.mjs",
+    "radar": "node radar-cli.mjs",
+    "test:radar": "node --test radar.test.mjs",
+    "bp": "node lcu.mjs --watch --bp --pretty",
+    "test:bp": "node --test bp.test.mjs",
+    "live": "node live-capture.mjs",
+    "test:m1": "node --test bp.test.mjs lcu.test.mjs radar.test.mjs live.test.mjs five.test.mjs",
+    "replay": "node replay-cli.mjs",
+    "match": "node lcu.mjs --watch --bp --pretty --live --archive",
+    "five": "node five-cli.mjs && node replay-cli.mjs",
+    "court": "node court-cli.mjs",
+    "test:court": "node --test court.test.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "11.10.0",
+    "ws": "8.23.4"
   }
 }
