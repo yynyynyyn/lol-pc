@@ -2,6 +2,8 @@
   "name": "lol-cn-match-backend",
   "private": true,
   "scripts": {
+    "desk": "node desk.mjs",
+    "test:desk": "node --test desk.test.mjs",
     "start": "node api-server.mjs",
     "cli": "node cli.mjs",
     "test": "node test-backend.mjs",

@@ -3,7 +3,7 @@ const rounded = n => Number(n.toFixed(2));
 const ranked = r => r.queue === 420 || r.queue === 440;
 const end = r => r.started + 1000 * r.seconds;
 
-function aggregate(rows) {
+export function aggregate(rows) {
   const n = rows.length, wins = sum(rows, 'win');
   return { games: n, wins, losses: n - wins, winRate: n ? rounded(wins * 100 / n) : null,
     kda: n ? rounded((sum(rows, 'kills') + sum(rows, 'assists')) / Math.max(1, sum(rows, 'deaths'))) : null };

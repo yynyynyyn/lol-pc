@@ -126,3 +126,14 @@ test('partial roster stays partial, duplicate cells and spectator sessions rejec
   api.champSelect=async()=>({myTeam:[myTeam[0]],isSpectating:true});
   await assert.rejects(scan(),/INVALID_TEAM/);
 });
+
+test('slow self lookup does not serialize teammate histories',async()=>{
+  const {api,calls}=fixture();
+  let release;
+  api.self=()=>new Promise(resolve=>{release=resolve});
+  const scan=createBP(api)();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(calls.length,4);
+  release({puuid:'synthetic-0'});
+  assert.equal((await scan).analyzed,5);
+});

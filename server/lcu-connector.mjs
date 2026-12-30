@@ -45,7 +45,7 @@ export function connect({ port, token }, ca = riotCA) {
       typeof token !== 'string' || !/^[!-~]+$/.test(token)) throw Error('INVALID_CLIENT');
   const headers = { Authorization: 'Basic ' + Buffer.from('riot:' + token).toString('base64') };
   const opts = { ca, headers, rejectUnauthorized: true, agent: false };
-  function read(path, signal) {
+  function read(path, signal, binary=false) {
     return new Promise((resolve, reject) => {
       const req = get({ ...opts, host, port: +port, path, signal }, res => {
         res.on('error', () => reject(Error('RESPONSE_ERROR')));
@@ -63,7 +63,7 @@ export function connect({ port, token }, ca = riotCA) {
           } else chunks.push(chunk);
         });
         res.on('end', () => {
-          try { resolve(JSON.parse(Buffer.concat(chunks).toString())); }
+          try { resolve(binary ? Buffer.concat(chunks) : JSON.parse(Buffer.concat(chunks).toString())); }
           catch { reject(Error('INVALID_JSON')); }
         });
       });
@@ -77,8 +77,13 @@ export function connect({ port, token }, ca = riotCA) {
     return id;
   }
   return {
-    rank: id => read('/lol-ranked/v1/ranked-stats/' + player(id)),
-    mastery: id => read('/lol-champion-mastery/v1/' + player(id) + '/champion-mastery'),
+    rank: (id,signal) => read('/lol-ranked/v1/ranked-stats/' + player(id),signal),
+    profile: (id,signal) => read('/lol-summoner/v2/summoners/puuid/' + player(id),signal),
+    icon: (type,id) => {
+      if(!['champion-icons','profile-icons'].includes(type)||!Number.isSafeInteger(id)||id<0) throw Error('INVALID_ICON');
+      return read('/lol-game-data/assets/v1/'+type+'/'+id+(type==='profile-icons'?'.jpg':'.png'),undefined,true);
+    },
+    mastery: (id,signal) => read('/lol-champion-mastery/v1/' + player(id) + '/champion-mastery',signal),
     phase: () => read(phasePath),
     session: () => read('/lol-gameflow/v1/session'),
     myRank: () => read('/lol-ranked/v1/current-ranked-stats'),

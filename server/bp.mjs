@@ -36,7 +36,7 @@ function failure(e) {
 }
 
 // Allocate one cache per ChampSelect. Never use previous matches to identify an anonymous slot.
-export function createBP(api) {
+export function createBP(api, display) {
   const cache = new Map();
   let self;
   return async function scan(signal, progress) {
@@ -45,9 +45,6 @@ export function createBP(api) {
     if (session?.isSpectating || !Array.isArray(team) || !team.length || team.length > 5 ||
         team.some(p => !Number.isInteger(p?.cellId) || p.cellId < 0) ||
         new Set(team.map(p => p.cellId)).size !== team.length) throw Error('INVALID_TEAM');
-    if (!usable(self) && team.some(p => p.cellId === session.localPlayerCellId)) {
-      try { self = (await api.self(signal)).puuid; } catch { self = undefined; }
-    }
     const histories = new Map();
     const myBan = Array.isArray(session.actions) && Number.isInteger(session.localPlayerCellId)
       ? session.actions.flat().find(a => a?.actorCellId === session.localPlayerCellId &&
@@ -67,9 +64,17 @@ export function createBP(api) {
       const { mine, role, champion } = card;
       if (!mine && p.nameVisibilityType !== 'VISIBLE')
         return { ...card, state: p.nameVisibilityType === 'HIDDEN' ? 'HIDDEN' : 'UNCONFIRMED' };
+      if (mine && !usable(self)) {
+        try { self = (await api.self(signal)).puuid; } catch { self = undefined; }
+      }
       const id = mine ? self : p.puuid;
       if (!usable(id)) return { ...card, state:'NO_ID' };
       if (mine && usable(p.puuid) && p.puuid !== id) return { ...card, state:'PLAYER_MISMATCH' };
+      if (display) {
+        Object.assign(card,display(id,p,mine));
+        const picks=session.actions?.flat?.().filter(a=>a?.actorCellId===p.cellId && a.type==='pick');
+        if(picks?.length && champion)card.locked=picks.some(a=>a.completed===true);
+      }
       let saved = cache.get(id);
       if (!saved || saved.expires <= Date.now()) {
         try {
@@ -79,7 +84,7 @@ export function createBP(api) {
           const state = failure(e);
           const attempts = (saved?.attempts ?? 0) + 1;
           saved = { state, attempts, expires: ['DENIED','HTTP_429','PLAYER_MISMATCH'].includes(state)
-            ? Infinity : Date.now() + (state === 'TIMEOUT' && attempts === 1 ? 1000 : 10000) };
+            ? Infinity : Date.now() + (attempts === 1 ? 1000 : attempts === 2 ? 3000 : 10000) };
         }
         cache.set(id,saved);
       }
@@ -87,6 +92,7 @@ export function createBP(api) {
       const a = analyze(saved.rows, {role, champion});
       histories.set(card.slot,saved.rows.filter(r=>!r.remake).slice(0,10));
       return { ...card, state:'OK', games:a.all.games, valid:a.effective.games,
+        ...(display ? {rows:saved.rows.map(({game,team,started,...row})=>row)} : {}),
         winRate:a.effective.winRate, kda:a.effective.kda, ranked:a.ranked, aram:a.aram,
         flash:a.flash, streak:a.streak, deathsPerGame5:a.deathsPerGame5, tags:a.tags };
     };
@@ -134,8 +140,8 @@ export function formatBP({bp,elapsedMs}) {
   return lines.join('\n');
 }
 
-export async function watchBP(api, signal, emit, interval = 1200) {
-  const scan = createBP(api);
+export async function watchBP(api, signal, emit, interval = 1200, display) {
+  const scan = createBP(api,display);
   let last;
   while (!signal.aborted) {
     const start = performance.now();

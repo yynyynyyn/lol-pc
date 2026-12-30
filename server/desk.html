@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>峡谷雷达 · RiftRadar</title><link rel="stylesheet" href="/desk.css">
+<div class="vista" aria-hidden="true"><div class="lights"></div></div>
+<header><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3"><circle cx="18" cy="18" r="15" stroke-dasharray="79 16" transform="rotate(-15 18 18)"/><circle cx="18" cy="18" r="9" stroke-dasharray="47 10" transform="rotate(-15 18 18)"/><path d="M18 18L34 2"/><circle cx="18" cy="18" r="2"/></svg>峡谷雷达 <i>RiftRadar</i><span class="grow"></span><small id="status"></small><button id="settings"><svg viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 6h6m4 0h6M2 14h2m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="6" cy="14" r="2"/></svg>AI 设置</button></header>
+<main><nav><h1>选人实况</h1><small id="mode"></small>
+<div id="sort" role="group" aria-label="队友排序">
+<button data-order="slot">按楼层</button><button data-order="role">按位置</button>
+</div><span class="grow"></span><button id="demo">模拟预览</button><small id="cost"></small><button class="primary" id="check" disabled>✦ 检查成分</button></nav>
+<section id="grid"></section><footer><small id="foot"></small>
+<span id="shortcut"><kbd>空格</kbd> <span>按住速览全队更早战绩</span></span>
+<small class="hint">滚轮 3 场　·　Home 全队回顶</small></footer></main>
+<dialog id="dossier" aria-labelledby="playerName"><button class="close" aria-label="关闭档案">×</button><div id="bio"></div></dialog>
+<dialog id="config"><button class="close">×</button><h2>AI 设置</h2>
+<p id="configured"></p><label>DeepSeek API Key<input type="password" autocomplete="off" id="key" placeholder="留空沿用现有密钥"></label>
+<label><input type="checkbox" id="remember"> 用 Windows 当前账户加密保存新密钥</label>
+<label>分析模型<select id="model"><option value="deepseek-flash">DeepSeek Flash</option><option value="deepseek-v4-pro">DeepSeek Pro</option></select></label>
+<p>只在点击「检查成分」时发送其他队友的匿名战绩和楼层，本人不参与评级。不会发送玩家昵称或账号标识。费用由你的 DeepSeek 账户承担。</p>
+<p id="err"></p><button id="clear">清除密钥</button> <button class="primary" id="save">保存设置</button></dialog>
+<dialog id="report"><button class="close">×</button><h2>✦ 检查成分　<i>AI</i></h2><div id="results"></div></dialog>
+<script src="/desk.js"></script></html>
